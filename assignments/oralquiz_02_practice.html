@@ -1,0 +1,666 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.17.2 by Michael Rose
+  Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<script>
+class AnchorNoProxy extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._$a = null;
+  }
+  connectedCallback() {
+    const href = this.getAttribute("href") || "#";
+    if (this.dataset.hasOwnProperty('canvas')) {
+        const canvasURL = this.dataset.canvas;
+        this.shadowRoot.innerHTML = `<style>a:hover, a:active { outline: 0; }\na { color: #5197ad; }\na:visited { color: #5197ad; }\na:hover { color: #266477; outline: 0; }</style><a href="${href}" data-canvas="${canvasURL}"><slot></slot></a>`;
+    } else {
+        this.shadowRoot.innerHTML = `<style>a:hover, a:active { outline: 0; }\na { color: #5197ad; }\na:visited { color: #5197ad; }\na:hover { color: #266477; outline: 0; }</style><a href="${href}"><slot></slot></a>`;
+    }
+    this._$a = this.shadowRoot.querySelector("a");
+    this._$a.addEventListener("click", e => {
+      var url = this.getAttribute('href');
+      e.preventDefault();
+      if (document.referrer.startsWith('https://lms.hypothes.is') && this.dataset.hasOwnProperty('canvas')) {
+        // get rid of proxy if it was added
+        var n = this.dataset.canvas.search('https://olin.instructure.com');
+        window.open(this.dataset.canvas.substring(n), '_blank');
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  }
+  static get observedAttributes() { return ["href"]; }
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue !== newValue) {
+      if (this._$a === null) return;
+      this._$a.setAttribute("href", newValue);
+    }
+  }
+}
+
+customElements.define("a-no-proxy", AnchorNoProxy);
+
+class NoProxy extends HTMLAnchorElement {
+  connectedCallback() {
+    this.addEventListener("click", e => {
+      e.preventDefault();
+      if (document.referrer.startsWith('https://lms.hypothes.is') && this.dataset.hasOwnProperty('canvas')) {
+        // get rid of proxy if it was added
+        var n = this.dataset.canvas.search('https://olin.instructure.com');
+      	window.open(this.dataset.canvas.substring(n), '_blank');
+      } else {
+      	window.open(this.href, '_blank');
+      }
+    });
+  }
+}
+
+customElements.define("no-proxy", NoProxy, { extends: "a" });
+
+class ConfirmLink extends HTMLAnchorElement {
+  connectedCallback() {
+    this.addEventListener("click", e => {
+      const result = confirm(`Are you sure you want to go to '${this.href}'?`);
+      if (!result) e.preventDefault();
+    });
+  }
+}
+
+customElements.define("confirm-link", ConfirmLink, { extends: "a" });
+
+</script>
+
+<!-- begin _includes/seo.html --><title>Oral Quiz 2 - Data Structures Fall 2026 @ Olin College</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Data Structures Fall 2026 @ Olin College">
+<meta property="og:title" content="Oral Quiz 2">
+<meta property="og:url" content="/assignments/oralquiz_02_practice.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="/assignments/oralquiz_02_practice.html">
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "Person",
+      "name": null,
+      "url": "/"
+    
+  }
+</script>
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Data Structures Fall 2026 @ Olin College Feed">
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<!--[if IE]>
+  <style>
+    /* old IE unsupported flexbox fixes */
+    .greedy-nav .site-title {
+      padding-right: 3em;
+    }
+    .greedy-nav button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+    }
+  </style>
+<![endif]-->
+
+
+
+    <!-- start custom head snippets -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.9.0/dist/mermaid.min.js"></script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.css" integrity="sha384-Wsr4Nh3yrvMf2KCebJchRJoVo1gTU6kcP05uRSh5NV3sj9+a8IomuJoQzf3sMq4T" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.js" integrity="sha384-+W9OcrYK2/bD7BmUAk+xeFAyKp0QjyRQUCxeU31dfyTt/FrPsUgaBTLLkVf33qWt" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+  // Render Mermaid first, from untouched source.
+  mermaid.initialize({ startOnLoad: false });
+  await mermaid.run(); // renders all .mermaid blocks
+
+  // render KaTeX
+  renderMathInElement(document.body, {
+          delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+          ],
+    throwOnError: false,
+  });
+});
+</script>
+
+<script type="text/javascript">
+function HideShowElement(divID) {
+    const x = document.getElementById(divID);
+    if (x.style.display === "none") {
+        x.style.display = "block";
+    } else {
+        x.style.display = "none";
+    }
+}
+</script>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <h2 class="screen-reader-text">Skip links</h2>
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <!--[if lt IE 9]>
+<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="https://qeacourse.github.io/RoboNinjaWarrior/website_graphics/olinlogo.png" alt=""></a>
+        
+        <a class="site-title" href="/">
+          Data Structures Fall 2026 @ Olin College
+          
+        </a>
+        <ul class="visible-links"></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+<div id="main" role="main">
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Oral Quiz 2">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">Oral Quiz 2
+</h1>
+          
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+	      
+                <ul class="toc__menu">
+  <li><a href="#problem-1-binary-search-trees">Problem 1: Binary Search Trees</a></li>
+  <li><a href="#problem-2-dynamic-programming">Problem 2: Dynamic Programming</a></li>
+  <li><a href="#problem-3-k-d-tree-concepts">Problem 3: K-D tree concepts</a></li>
+  <li><a href="#problem-4-hash-table-code">Problem 4: Hash Table Code</a></li>
+</ul>
+	      	
+            </nav>
+          </aside>
+        
+        <h2 id="problem-1-binary-search-trees">Problem 1: Binary Search Trees</h2>
+
+<ul>
+  <li>Draw a picture of a binary search tree and explain how, given a query element, you would determine whether that element is in the tree.</li>
+  <li>What does it mean for a binary tree to be balanced?  Given a balanced binary search tree, what is the runtime of testing whether the tree contains a particular element?</li>
+  <li>Name one algorithm for maintaining balance in a binary search tree.</li>
+</ul>
+
+<h2 id="problem-2-dynamic-programming">Problem 2: Dynamic Programming</h2>
+
+<blockquote class="notice--success">
+  <p>Describe how you would solve the 0-1 Knapsack problem using dynamic programming.</p>
+
+  <p>In the 0–1 Knapsack problem, we are given a set of items, each with a weight and a value.  We seek to determine which items to include in a collection so that the total weight is less than or equal to a given limit and the total value is as large as possible.</p>
+
+  <p>Please note that the items are indivisible; we can either take 0 or 1 of a given item (0-1 property). For example,</p>
+
+  <p>Input:</p>
+  <ul>
+    <li>value = [ 20, 5, 10, 40, 15, 25 ]</li>
+    <li>weight = [ 1, 2, 3, 8, 7, 4 ]</li>
+    <li>W = 10</li>
+  </ul>
+
+  <p>Output: Knapsack value is 60 value = 20 + 40 = 60 (weight = $1 + 8 = 9 &lt; W$)</p>
+</blockquote>
+
+<h2 id="problem-3-k-d-tree-concepts">Problem 3: K-D tree concepts</h2>
+
+<blockquote class="notice--success">
+
+  <p>Below is a k-d tree created from the following set of points.
+$x_1 = (0, 5), x_2 = (-4, 2), x_3 = (6, 4), x_4 = (2, 0), x_5 = (-3, -3), x_6 = (9, 1), x_7 = (4, 1), x_8 = (3, 8)$.
+The top visualization shows the points with the splits, and the bottom visualization shows the tree structure.</p>
+
+  <p>Show how you the search process would work when finding the nearest neighbor of the query point $x_q = (3, 0)$.</p>
+
+  <div id="plot" style="background-color: lightgreen; width: 600px; margin: 0 auto;">
+   <script>
+// Define the points
+const points = {
+    x1: [0, 5],
+    x2: [-4, 2],
+    x3: [6, 4],
+    x4: [2, 0],
+    x5: [-3, -3],
+    x6: [9, 1],
+    x7: [4, 1],
+    x8: [3, 8],
+};
+// Extract x, y, and labels
+const xs = Object.values(points).map(p => p[0]);
+const ys = Object.values(points).map(p => p[1]);
+const labels = Object.keys(points);
+// Create the scatter plot trace
+const data = {
+    x: xs,
+    y: ys,
+    name: "points",
+    text: labels, // optional: subscript style
+    mode: 'markers+text',
+    textposition: 'top center',
+    marker: { size: 10, color: 'blue' },
+    type: 'scatter'
+};
+const query = {
+    x: [3],
+    y: [0],
+    name: "query",
+    text: 'xq', // optional: subscript style
+    mode: 'markers+text',
+    textposition: 'top center',
+    marker: { size: 10, color: 'purple' },
+    type: 'scatter'
+};
+const layout = {
+    title: 'k-D Tree',
+    autosize: false, // prevent Plotly from resizing layout dynamically
+    width: 600,
+    height: 600,
+    xaxis: {
+        title: 'x',
+        scaleanchor: 'y',
+        scaleratio: 1,
+        range: [-5, 10],
+        fixedrange: true
+    },
+    yaxis: {
+        title: 'y',
+        scaleanchor: 'x',
+        scaleratio: 1,
+        range: [-5, 10]
+    },
+    shapes: [
+            {
+                type: 'rect',
+                xref: 'x',
+                x0: 2.5,
+                y0: -4,
+                x1: 2.5,
+                y1: 10,
+                opacity: 1.0,
+                line: {
+                    width: 2,
+                    color: '#ff0000'
+                }
+            },
+            {
+            type: 'rect',
+            xref: 'x',
+            x0: 10,
+            y0: 3,
+            x1: 2.5,
+            y1: 3,
+            opacity: 1.0,
+            line: {
+            width: 2,
+            color: '#ff00ff'
+            },
+        },
+        {
+            type: 'rect',
+            xref: 'x',
+            x0: -5,
+            y0: 1,
+            x1: 2.5,
+            y1: 1,
+            opacity: 1.0,
+            line: {
+                width: 2,
+                color: '#ff00ff'
+            }
+        },
+        {
+            type: 'rect',
+            xref: 'x',
+            x0: -1,
+            y0: -4,
+            x1: -1,
+            y1: 1,
+            opacity: 1.0,
+            line: {
+                width: 2,
+                color: '#0000ff'
+            }
+        },
+        {
+            type: 'rect',
+            xref: 'x',
+            x0: -2,
+            y0: 10,
+            x1: -2,
+            y1: 1,
+            opacity: 1.0,
+            line: {
+                width: 2,
+                color: '#0000ff'
+            }
+        },
+        {
+            type: 'rect',
+            xref: 'x',
+            x0: 4.5,
+            y0: 10,
+            x1: 4.5,
+            y1: 3,
+            opacity: 1.0,
+            line: {
+                width: 2,
+                color: '#0000ff'
+            }
+        },
+        {
+            type: 'rect',
+            xref: 'x',
+            x0: 6.5,
+            y0: -4,
+            x1: 6.5,
+            y1: 3,
+            opacity: 1.0,
+            line: {
+                width: 2,
+                color: '#0000ff'
+            }
+        }
+    ]
+};
+Plotly.newPlot('plot', [data, query], layout);
+   </script>
+   </div>
+
+  <p></p>
+  <div class="mermaid">
+flowchart TB
+    R["x ≤ 2.5?"] --&gt;|yes| L
+    R --&gt;|no| R1
+    L["y ≤ 1?"] --&gt;|yes| LL
+    L --&gt;|no| LR
+    LL["x ≤ -1?"] --&gt;|yes| x5["x5 = (-3, -3)"]
+    LL --&gt;|no| x4["x4 = (2, 0)"]
+    LR["x ≤ -2?"] --&gt;|yes| x2["x2 = (-4, 2)"]
+    LR --&gt;|no| x1["x1 = (0, 5)"]
+    R1["y ≤ 3?"] --&gt;|yes| RL
+    R1 --&gt;|no| RR
+    RL["x ≤ 6.5?"] --&gt;|yes| x7["x7 = (4, 1)"]
+    RL --&gt;|no| x6["x6 = (9, 1)"]
+    RR["x ≤ 4.5?"] --&gt;|yes| x8["x8 = (3, 8)"]
+    RR --&gt;|no| x3["x3 = (6, 4)"]
+   </div>
+</blockquote>
+
+<h2 id="problem-4-hash-table-code">Problem 4: Hash Table Code</h2>
+
+<p>Here is an implementation of a hash table in Kotlin (functions unrelated to the question have been removed).  Please explain the following.</p>
+<ul>
+  <li>Under what conditions does the <code class="language-plaintext highlighter-rouge">rehash</code> function get called?</li>
+  <li>Why is it a good idea to occasionally rehash?</li>
+  <li>What does each line of the <code class="language-plaintext highlighter-rouge">rehash</code> function do?</li>
+</ul>
+
+<div class="language-kotlin highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cm">/**
+ * Represents a mapping of keys to values.
+ * @param K the type of the keys
+ * @param V the type of the values
+ */</span>
+<span class="kd">class</span> <span class="nc">AssociativeArray</span><span class="p">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">&gt;</span> <span class="p">{</span>
+    <span class="c1">// the number of elements in the associative array</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="py">n</span> <span class="p">=</span> <span class="mi">0</span>
+    <span class="c1">// keeps track of which element in ``primeList`` corresponds to the current number of buckets</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="py">mIndex</span> <span class="p">=</span> <span class="mi">0</span>
+    <span class="c1">// a list of prime numbers to use for the number of buckets as the hash table is increased in size.</span>
+    <span class="k">private</span> <span class="kd">val</span> <span class="py">primeList</span> <span class="p">=</span> <span class="nf">mutableListOf</span><span class="p">(</span><span class="mi">53</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">193</span><span class="p">,</span> <span class="mi">389</span><span class="p">,</span> <span class="mi">769</span><span class="p">,</span> <span class="mi">1543</span><span class="p">,</span> <span class="mi">3079</span><span class="p">,</span> <span class="mi">6151</span><span class="p">,</span> <span class="o">..</span><span class="p">.)</span>
+    <span class="c1">// stores an association list for each bucket</span>
+    <span class="c1">// Note: MutableList(n) { v } creates a MutableList of size n with the element v repeated n times.</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="py">buckets</span> <span class="p">=</span> <span class="nc">MutableList</span><span class="p">(</span><span class="n">primeList</span><span class="p">[</span><span class="n">mIndex</span><span class="p">])</span> <span class="p">{</span> <span class="nc">AssociationList</span><span class="p">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">&gt;()</span> <span class="p">}</span>
+
+    <span class="cm">/**
+     * Insert the mapping from the key, [k], to the value, [v].
+     * If the key already maps to a value, replace the mapping.
+     */</span>
+    <span class="k">operator</span> <span class="k">fun</span> <span class="nf">set</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nc">K</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="nc">V</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="p">==</span> <span class="mi">3</span><span class="p">*</span><span class="nf">m</span><span class="p">())</span> <span class="p">{</span>
+            <span class="nf">rehash</span><span class="p">()</span>
+        <span class="p">}</span>
+        <span class="kd">val</span> <span class="py">bucket</span> <span class="p">=</span> <span class="nf">h</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">k</span> <span class="p">!</span><span class="k">in</span> <span class="n">buckets</span><span class="p">[</span><span class="n">bucket</span><span class="p">])</span> <span class="p">{</span>
+            <span class="n">n</span><span class="p">++</span>
+        <span class="p">}</span>
+        <span class="n">buckets</span><span class="p">[</span><span class="n">bucket</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="p">=</span> <span class="n">v</span>
+    <span class="p">}</span>
+
+    <span class="cm">/**
+     * Increase the size of the hash table and rehash all existing elements
+     */</span>
+    <span class="k">private</span> <span class="k">fun</span> <span class="nf">rehash</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">mIndex</span><span class="p">++</span>
+        <span class="c1">// Note: MutableList(n) { v } creates a MutableList of size n with the element v repeated n times.</span>
+        <span class="kd">val</span> <span class="py">newBuckets</span> <span class="p">=</span> <span class="nc">MutableList</span><span class="p">(</span><span class="n">primeList</span><span class="p">[</span><span class="n">mIndex</span><span class="p">])</span> <span class="p">{</span> <span class="nc">AssociationList</span><span class="p">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">&gt;()</span> <span class="p">}</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">bucket</span> <span class="k">in</span> <span class="n">buckets</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">for</span> <span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">in</span> <span class="n">bucket</span><span class="p">.</span><span class="nf">keyValuePairs</span><span class="p">())</span> <span class="p">{</span>
+                <span class="n">newBuckets</span><span class="p">[</span><span class="nf">h</span><span class="p">(</span><span class="n">k</span><span class="p">)][</span><span class="n">k</span><span class="p">]</span> <span class="p">=</span> <span class="n">v</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="n">buckets</span> <span class="p">=</span> <span class="n">newBuckets</span>
+    <span class="p">}</span>
+
+    <span class="cm">/**
+     * @return the number of elements stored in the hash table
+     */</span>
+    <span class="k">fun</span> <span class="nf">size</span><span class="p">():</span> <span class="nc">Int</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="n">n</span>
+    <span class="p">}</span>
+
+    <span class="cm">/**
+     * @return the full list of key value pairs for the associative array
+     */</span>
+    <span class="k">fun</span> <span class="nf">keyValuePairs</span><span class="p">():</span> <span class="nc">List</span><span class="p">&lt;</span><span class="nc">Pair</span><span class="p">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">&gt;&gt;</span> <span class="p">{</span>
+        <span class="c1">// implementation commented out</span>
+    <span class="p">}</span>
+
+    <span class="cm">/**
+     * The hash function using the division method
+     * @param k the key to hash
+     * @return the hash bucket
+     */</span>
+    <span class="k">private</span> <span class="k">fun</span> <span class="nf">h</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nc">K</span><span class="p">):</span> <span class="nc">Int</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="n">k</span><span class="p">.</span><span class="nf">hashCode</span><span class="p">().</span><span class="nf">mod</span><span class="p">(</span><span class="nf">m</span><span class="p">())</span>
+    <span class="p">}</span>
+
+    <span class="cm">/**
+     * @return the number of buckets in the hash map
+     */</span>
+    <span class="k">private</span> <span class="k">fun</span> <span class="nf">m</span><span class="p">():</span> <span class="nc">Int</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="n">primeList</span><span class="p">[</span><span class="n">mIndex</span><span class="p">]</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/**
+ * Stores a set of key value pairs using an association list
+ */</span>
+<span class="kd">interface</span> <span class="nc">AssociationList</span><span class="p">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">&gt;</span> <span class="p">{</span>
+    <span class="cm">/**
+     * @return true if [k] is a key in the associative array
+     */</span>
+    <span class="k">operator</span> <span class="k">fun</span> <span class="nf">contains</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nc">K</span><span class="p">):</span> <span class="nc">Boolean</span>
+
+    <span class="cm">/**
+     * @return the value associated with the key [k] or null if it doesn't exist
+     */</span>
+    <span class="k">operator</span> <span class="k">fun</span> <span class="nf">get</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nc">K</span><span class="p">):</span> <span class="nc">V</span><span class="p">?</span>
+
+    <span class="cm">/**
+     * Insert the mapping from the key, [k], to the value, [v].
+     * If the key already maps to a value, replace the mapping.
+     */</span>
+    <span class="k">operator</span> <span class="k">fun</span> <span class="nf">set</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nc">K</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="nc">V</span><span class="p">)</span>
+
+    <span class="cm">/**
+     * @return the full list of key value pairs for the association list
+     */</span>
+    <span class="k">fun</span> <span class="nf">keyValuePairs</span><span class="p">():</span> <span class="nc">List</span><span class="p">&lt;</span><span class="nc">Pair</span><span class="p">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">&gt;&gt;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Data Structures Fall 2026 @ Olin College.</div>
+
+      </footer>
+    </div>
+
+    <script src="/assets/js/copyCode.js"></script>
+
+
+  <script src="/assets/js/main.min.js"></script>
+  <script src="https://kit.fontawesome.com/4eee35f757.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
