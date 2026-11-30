@@ -21,7 +21,7 @@ header:
 
 | Day # | Activity                                                                      |
 |-------|-------------------------------------------------------------------------------|
-{% for d in (1..20) %}
+{% for d in (1..23) %}
 {%- assign dd = d -%}
 {%- if d < 10 -%}{% assign dd = '0' | append: d %}{% endif -%}
 {%- assign fname = 'in_class/day' | append: dd | append: '.md' -%}
@@ -69,3 +69,4 @@ header:
 ## Oral Quiz Practice Problems
 
 * [Quiz 1 Practice](assignments/oralquizpractice_01) ([Quiz 1  Additional Practice](assignments/oralquiz_01))
+* [Quiz 2 Practice](assignments/oralquiz_02_practice)
