@@ -77,6 +77,10 @@ ML-KEM is already deployed widely.  Most major browsers and many big websites no
 
 ### What is a lattice problem?
 
+Let's watch a video about some of the basic concepts with lattice problems.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/QDdOoYdb748?si=34kszUauC4jaQtZP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 Here is the core idea behind ML-KEM, a problem called **Learning With Errors** (LWE).  Pick a secret vector $s$.  Publish a bunch of random linear equations in $s$, but add a little bit of random noise to each answer.  Everything is done mod $q$.
 
 Here is a tiny example with $q = 13$ and a secret $s = (s_1, s_2)$.  Each right-hand side is off by at most $1$ (mod $13$).
@@ -92,7 +96,7 @@ $$
 
 > **Exercise 2**
 >
-> * If there were no noise, how would you find $s$?  What would the runtime be for $n$ unknowns?
+> * If there were no noise, how would you find $s$?
 > * Try that approach anyway: treat the first two equations as exact and solve them.  Do you get an $s$ that fits all four equations to within $1$?
 {: .notice--success}
 
@@ -135,15 +139,9 @@ On November 30, 2026, Anthropic released four papers on lattice cryptography.  A
 * The expert advice so far is to **keep migrating** to PQC, use **hybrid** schemes, and build **cryptographic agility** (the ability to swap algorithms quickly).  Some groups also recommend combining schemes built on *different* foundations (for example, lattices plus codes, or lattices plus hashes), so that one mathematical surprise doesn't break everything.
 * It's a striking example of AI doing original research in theoretical computer science, with machine-checked proofs that don't rely on trusting the AI.
 
-> **Exercise 3 (discuss with a partner)**
->
-> * The new algorithm is quasi-polynomial, $2^{O((\log n)^2)}$.  Where does that sit between polynomial ($n^k$) and exponential ($2^n$)?  Why can an algorithm with a "better" growth rate still be useless in practice?  (Think back to Strassen's algorithm versus the $\Theta(n^3)$ approach.)
-> * Why does it matter that the proofs were checked in Lean rather than just written up as a paper?
-> * If you were in charge of security for a hospital's records system, what would you do differently after this week's news, if anything?
-{: .notice--success}
-
 Further reading:
 
 * [Answering your questions about Anthropic's lattice cryptography results (Trail of Bits)](https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/): a clear, practical explainer.
 * [The Hacker News coverage](https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html): includes reactions from other cryptographers.
 * [The papers and Lean proofs](https://github.com/anthropics/formal-math/tree/main/lattices)
+* [Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)
