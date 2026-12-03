@@ -1,0 +1,547 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.17.2 by Michael Rose
+  Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<script>
+class AnchorNoProxy extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._$a = null;
+  }
+  connectedCallback() {
+    const href = this.getAttribute("href") || "#";
+    if (this.dataset.hasOwnProperty('canvas')) {
+        const canvasURL = this.dataset.canvas;
+        this.shadowRoot.innerHTML = `<style>a:hover, a:active { outline: 0; }\na { color: #5197ad; }\na:visited { color: #5197ad; }\na:hover { color: #266477; outline: 0; }</style><a href="${href}" data-canvas="${canvasURL}"><slot></slot></a>`;
+    } else {
+        this.shadowRoot.innerHTML = `<style>a:hover, a:active { outline: 0; }\na { color: #5197ad; }\na:visited { color: #5197ad; }\na:hover { color: #266477; outline: 0; }</style><a href="${href}"><slot></slot></a>`;
+    }
+    this._$a = this.shadowRoot.querySelector("a");
+    this._$a.addEventListener("click", e => {
+      var url = this.getAttribute('href');
+      e.preventDefault();
+      if (document.referrer.startsWith('https://lms.hypothes.is') && this.dataset.hasOwnProperty('canvas')) {
+        // get rid of proxy if it was added
+        var n = this.dataset.canvas.search('https://olin.instructure.com');
+        window.open(this.dataset.canvas.substring(n), '_blank');
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  }
+  static get observedAttributes() { return ["href"]; }
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue !== newValue) {
+      if (this._$a === null) return;
+      this._$a.setAttribute("href", newValue);
+    }
+  }
+}
+
+customElements.define("a-no-proxy", AnchorNoProxy);
+
+class NoProxy extends HTMLAnchorElement {
+  connectedCallback() {
+    this.addEventListener("click", e => {
+      e.preventDefault();
+      if (document.referrer.startsWith('https://lms.hypothes.is') && this.dataset.hasOwnProperty('canvas')) {
+        // get rid of proxy if it was added
+        var n = this.dataset.canvas.search('https://olin.instructure.com');
+      	window.open(this.dataset.canvas.substring(n), '_blank');
+      } else {
+      	window.open(this.href, '_blank');
+      }
+    });
+  }
+}
+
+customElements.define("no-proxy", NoProxy, { extends: "a" });
+
+class ConfirmLink extends HTMLAnchorElement {
+  connectedCallback() {
+    this.addEventListener("click", e => {
+      const result = confirm(`Are you sure you want to go to '${this.href}'?`);
+      if (!result) e.preventDefault();
+    });
+  }
+}
+
+customElements.define("confirm-link", ConfirmLink, { extends: "a" });
+
+</script>
+
+<!-- begin _includes/seo.html --><title>Day 24: Cryptography After P versus NP - Data Structures Fall 2026 @ Olin College</title>
+<meta name="description" content="">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Data Structures Fall 2026 @ Olin College">
+<meta property="og:title" content="Day 24: Cryptography After P versus NP">
+<meta property="og:url" content="/in_class/day24.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="/in_class/day24.html">
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "Person",
+      "name": null,
+      "url": "/"
+    
+  }
+</script>
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Data Structures Fall 2026 @ Olin College Feed">
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<!--[if IE]>
+  <style>
+    /* old IE unsupported flexbox fixes */
+    .greedy-nav .site-title {
+      padding-right: 3em;
+    }
+    .greedy-nav button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+    }
+  </style>
+<![endif]-->
+
+
+
+    <!-- start custom head snippets -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.9.0/dist/mermaid.min.js"></script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.css" integrity="sha384-Wsr4Nh3yrvMf2KCebJchRJoVo1gTU6kcP05uRSh5NV3sj9+a8IomuJoQzf3sMq4T" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.js" integrity="sha384-+W9OcrYK2/bD7BmUAk+xeFAyKp0QjyRQUCxeU31dfyTt/FrPsUgaBTLLkVf33qWt" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+  // Render Mermaid first, from untouched source.
+  mermaid.initialize({ startOnLoad: false });
+  await mermaid.run(); // renders all .mermaid blocks
+
+  // render KaTeX
+  renderMathInElement(document.body, {
+          delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+          ],
+    throwOnError: false,
+  });
+});
+</script>
+
+<script type="text/javascript">
+function HideShowElement(divID) {
+    const x = document.getElementById(divID);
+    if (x.style.display === "none") {
+        x.style.display = "block";
+    } else {
+        x.style.display = "none";
+    }
+}
+</script>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <h2 class="screen-reader-text">Skip links</h2>
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <!--[if lt IE 9]>
+<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="https://qeacourse.github.io/RoboNinjaWarrior/website_graphics/olinlogo.png" alt=""></a>
+        
+        <a class="site-title" href="/">
+          Data Structures Fall 2026 @ Olin College
+          
+        </a>
+        <ul class="visible-links"></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+<div id="main" role="main">
+  
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Day 24: Cryptography After P versus NP">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">Day 24: Cryptography After P versus NP
+</h1>
+          
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+	      
+                <ul class="toc__menu">
+  <li><a href="#where-we-left-off">Where We Left Off</a></li>
+  <li><a href="#super-quick-explanation-of-rsa">Super Quick Explanation of RSA</a></li>
+  <li><a href="#the-quantum-problem">The Quantum Problem</a></li>
+  <li><a href="#post-quantum-cryptography">Post-Quantum Cryptography</a></li>
+  <li><a href="#this-week-anthropics-lattice-results">This Week: Anthropic’s Lattice Results</a></li>
+</ul>
+	      	
+            </nav>
+          </aside>
+        
+        <blockquote class="notice--warning">
+  <p>This is a fast-moving story.  Some of the most important claims (e.g., what the new lattice results do and don’t mean) are still being digested by cryptographers, so treat the details provisionally.</p>
+</blockquote>
+
+<h2 id="where-we-left-off">Where We Left Off</h2>
+
+<p>Last class we ended with factoring.  Multiplying two primes is fast, but recovering the primes from their product appears to be very hard.  Here’s the demo again in case you want another go.</p>
+
+<div class="factoring-race" data-digits="7"></div>
+<script src="/assets/js/pvsnp-partition.js"></script>
+
+<p>We also noted two things that are easy to mix up:</p>
+
+<ul>
+  <li>Factoring is in NP (a proposed factor can be checked with one division), but it is <strong>not</strong> known to be NP-complete.  So even a proof that P ≠ NP would not prove factoring is hard.</li>
+  <li>If P = NP, factoring would be easy, and much of today’s cryptography would stop being secure.</li>
+</ul>
+
+<p>Today we’re going to look at what “much of today’s cryptography” actually means, why the world is in the middle of replacing it, and what happened this week.</p>
+
+<h2 id="super-quick-explanation-of-rsa">Super Quick Explanation of RSA</h2>
+
+<p>RSA is the classic example of public-key encryption built on factoring.  Here is a toy version.</p>
+
+<ol>
+  <li>Pick two primes.  We’ll use $p = 5$ and $q = 11$, so $n = pq = 55$.</li>
+  <li>Compute $\varphi(n) = (p - 1)(q - 1) = 40$.</li>
+  <li>Pick a public exponent $e$ that shares no factors with $40$.  We’ll use $e = 3$.</li>
+  <li>Find the private exponent $d$ with $e \cdot d \equiv 1 \pmod{40}$.  Here $d = 27$, since $3 \cdot 27 = 81 = 2 \cdot 40 + 1$.</li>
+</ol>
+
+<blockquote class="notice--info">
+  <p>In practice, almost everyone uses the prime $e = 65537 = 2^{16} + 1$ (see <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">the Wikipedia page</a> for details).  Because it is prime, it shares no factors with $\varphi(n)$ unless $65537$ happens to divide $p - 1$ or $q - 1$ (and those primes can just be rejected during key generation).  Its binary representation has only two 1s, so encrypting with repeated squaring takes just 17 multiplications.  It is also large enough to avoid the attacks that work against very small exponents like $e = 3$.</p>
+</blockquote>
+
+<p>The <strong>public key</strong> is $(n, e) = (55, 3)$.  Anyone can use it to encrypt.  The <strong>private key</strong> is $d = 27$.</p>
+
+<ul>
+  <li>To encrypt the message $m = 7$: $c = m^e \bmod n = 7^3 \bmod 55 = 343 \bmod 55 = 13$.</li>
+  <li>To decrypt: $c^d \bmod n = 13^{27} \bmod 55 = 7$.</li>
+</ul>
+
+<blockquote class="notice--success">
+  <p><strong>Exercise 1</strong></p>
+
+  <ul>
+    <li>Suppose you are an attacker and you know only the public key $(55, 3)$.  How could you figure out $d$?  (Hint: what do you need to know to compute $\varphi(n)$?)</li>
+    <li>Real RSA keys use an $n$ with about 617 decimal digits (2048 bits).  Why does that make your attack from the first part hopeless with any known classical algorithm?</li>
+  </ul>
+</blockquote>
+
+<details class="solution">
+  <summary class="solution__toggle">Show solution</summary>
+  <div class="solution__body">
+    
+<ul>
+  <li>If you can factor $55 = 5 \cdot 11$, you can compute $\varphi(55) = 40$ and then solve $3d \equiv 1 \pmod{40}$ for $d$, exactly as the key’s owner did.  The whole security of RSA rests on factoring $n$ being hard.</li>
+  <li>The best known classical factoring algorithm (the general number field sieve) is sub-exponential but super-polynomial in the number of digits.  For 2048-bit keys it is far out of reach.</li>
+</ul>
+
+  </div>
+</details>
+
+<h2 id="the-quantum-problem">The Quantum Problem</h2>
+
+<p>In 1994, Peter Shor found a <strong>quantum algorithm</strong> that factors integers in polynomial time.  A variant of it also breaks elliptic-curve cryptography (ECC), the other big family of public-key systems in use today.  This doesn’t contradict anything from last class: factoring isn’t known to be NP-complete, and quantum computers aren’t believed to solve NP-complete problems efficiently either.  Factoring just turns out to have special structure (it can be reduced to finding the period of a function) that a quantum computer can exploit.</p>
+
+<p>Nobody has yet built a quantum computer big and reliable enough to run Shor’s algorithm on a real RSA key.  So why is everyone worried <em>now</em>?</p>
+
+<ul>
+  <li><strong>Harvest now, decrypt later.</strong>  An adversary can record encrypted traffic today and store it until a large quantum computer exists.  Anything that needs to stay secret for 10+ years is already at risk.</li>
+  <li><strong>Migrations are slow.</strong>  Replacing the cryptography inside every browser, server, phone, and smart card takes many years.</li>
+</ul>
+
+<h2 id="post-quantum-cryptography">Post-Quantum Cryptography</h2>
+
+<p><strong>Post-quantum cryptography</strong> (PQC) means public-key cryptography that runs on ordinary computers but is believed to be secure even against attackers with quantum computers.  It doesn’t use any quantum physics.  It just builds on math problems that we don’t know how to solve efficiently with either kind of computer.</p>
+
+<p>In 2024, NIST (the US standards body) published the first PQC standards after an eight-year public competition:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Standard</th>
+      <th>Name</th>
+      <th>Use</th>
+      <th>Based on</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FIPS 203</td>
+      <td>ML-KEM (formerly Kyber)</td>
+      <td>establishing a shared key</td>
+      <td>module lattices</td>
+    </tr>
+    <tr>
+      <td>FIPS 204</td>
+      <td>ML-DSA (formerly Dilithium)</td>
+      <td>digital signatures</td>
+      <td>module lattices</td>
+    </tr>
+    <tr>
+      <td>FIPS 205</td>
+      <td>SLH-DSA (formerly SPHINCS+)</td>
+      <td>digital signatures</td>
+      <td>hash functions</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In 2025 NIST also picked HQC, which is based on error-correcting codes, as a backup to ML-KEM.  The point of HQC is to have something that <em>isn’t</em> a lattice in case lattices turn out to be weaker than we think.  (Keep that in mind for the next section.)</p>
+
+<p>ML-KEM is already deployed widely.  Most major browsers and many big websites now set up connections using a <strong>hybrid</strong> of a classical algorithm and ML-KEM.  An attacker has to break <em>both</em> to read the traffic.</p>
+
+<h3 id="what-is-a-lattice-problem">What is a lattice problem?</h3>
+
+<p>Here is the core idea behind ML-KEM, a problem called <strong>Learning With Errors</strong> (LWE).  Pick a secret vector $s$.  Publish a bunch of random linear equations in $s$, but add a little bit of random noise to each answer.  Everything is done mod $q$.</p>
+
+<p>Here is a tiny example with $q = 13$ and a secret $s = (s_1, s_2)$.  Each right-hand side is off by at most $1$ (mod $13$).</p>
+
+\[\begin{aligned}
+2 s_1 + 1 s_2 &amp;\approx 12 \pmod{13} \\
+4 s_1 + 7 s_2 &amp;\approx 7 \pmod{13} \\
+1 s_1 + 6 s_2 &amp;\approx 7 \pmod{13} \\
+5 s_1 + 2 s_2 &amp;\approx 0 \pmod{13}
+\end{aligned}\]
+
+<blockquote class="notice--success">
+  <p><strong>Exercise 2</strong></p>
+
+  <ul>
+    <li>If there were no noise, how would you find $s$?  What would the runtime be for $n$ unknowns?</li>
+    <li>Try that approach anyway: treat the first two equations as exact and solve them.  Do you get an $s$ that fits all four equations to within $1$?</li>
+  </ul>
+</blockquote>
+
+<details class="solution">
+  <summary class="solution__toggle">Show solution</summary>
+  <div class="solution__body">
+    
+<ul>
+  <li>Without noise, this is just a system of linear equations, and Gaussian elimination solves it in $\Theta(n^3)$, which is polynomial.</li>
+  <li>Solving the first two equations exactly gives $s = (9, 7)$, which does <strong>not</strong> fit the other two.  The true secret is $s = (3, 5)$ (the noise values were $+1, -1, 0, +1$), and it is the only secret within $1$ of all four equations.  The noise breaks elimination, because elimination combines equations, and that combines (and amplifies) their errors.</li>
+</ul>
+
+  </div>
+</details>
+
+<p>With only $13^2 = 169$ possible secrets you can brute-force this one.  In a real lattice encryption algorithm, the vector $s$ has hundreds of entries with many choices per entry, which makes brute-force attacks infeasible.</p>
+
+<h3 id="from-hard-problem-to-encryption">From hard problem to encryption</h3>
+
+<p>Suppose Bob wants to send Alice a secret message.  Alice publishes a list of noisy equations like the ones above.  Sharing them is safe as long as she keeps $s$ to herself.  To send one bit, Bob picks a random handful of Alice’s equations, keeps his choice secret, and adds them together.  The result is a new noisy equation.  If the bit is $1$, he also adds a large adjustment (about $q/2$) to its right-hand side.  If the bit is $0$, he leaves it alone.  Then he sends the combined equation to Alice.</p>
+
+<p>An eavesdropper sees the combined equation but can’t tell whether the adjustment was added.  Without $s$, it just looks like another noisy equation.  Alice knows $s$, so she can work out what the right-hand side <em>should</em> be.  If Bob’s value is close to that, the bit was $0$.  If it’s off by about $q/2$, the bit was $1$.  The noise is small, so it never gets mistaken for the big adjustment.  Bob repeats this for every bit of his message.</p>
+
+<p>There’s a nice geometric picture behind LWE.  A <strong>lattice</strong> is the set of all integer combinations of some basis vectors, so it looks like an infinite grid of points (possibly a skewed one).  Breaking LWE turns out to be closely related to the <strong>closest vector problem</strong>: given a point that is <em>near</em> the lattice, find the nearest lattice point.  That should sound familiar.  It is nearest neighbor search!  In 2 dimensions it’s easy.  But remember what happened to your k-d trees as the dimension grew.  Lattice cryptography lives in hundreds of dimensions, where nobody knows how to search efficiently.</p>
+
+<p>The “M” in ML-KEM stands for <strong>module</strong>.  To make keys smaller and faster, ML-KEM doesn’t use a completely random lattice.  It uses one with a lot of algebraic structure (built from polynomials of degree $256$).  Structure is great for efficiency, but structure is also exactly what Shor’s algorithm exploited in factoring.  Cryptographers have long debated whether this extra structure could be a weakness.</p>
+
+<h2 id="this-week-anthropics-lattice-results">This Week: Anthropic’s Lattice Results</h2>
+
+<p>On November 30, 2026, Anthropic released four papers on lattice cryptography.  According to Anthropic, the results were discovered by an internal research Claude model, and the proofs were formalized (checked by a computer) in the Lean proof assistant, also written by AI models.  Drafts were shared with outside cryptographers and the US government before release.</p>
+
+<p><strong>The headline result</strong> (from the paper <em>Galactic quasi-polynomial quantum algorithms for integral and module lattices</em>) is a new <strong>quantum</strong> algorithm for certain structured lattice problems, including versions of Module-LWE, the kind of problem behind ML-KEM and ML-DSA.  Its runtime is <em>quasi-polynomial</em> in the ring degree, roughly $2^{O((\log n)^2)}$ for fixed rank.  That is much faster than the exponential runtime of the best previously known attacks, at least asymptotically.</p>
+
+<blockquote class="notice--info">
+  <p><strong>What’s a “galactic” algorithm?</strong>  The term (coined by Richard Lipton and Ken Regan) describes an algorithm with a better asymptotic runtime than the alternatives, but one that only wins on inputs so enormous they will never come up on Earth.  The hidden constants or lower-order terms are so large that for any input you could actually store, the “slower” algorithm is faster.  You’ve seen a milder version of this already: Strassen’s algorithm beats the $\Theta(n^3)$ approach only once matrices get big enough.  The asymptotically fastest known matrix multiplication algorithms (with exponents around $2.37$) are fully galactic, and nobody uses them in practice.  Galactic algorithms still matter, because they show what is possible, and later work sometimes makes them practical.</p>
+</blockquote>
+
+<p><strong>What it does <em>not</em> do:</strong></p>
+
+<ul>
+  <li>It does <strong>not</strong> break ML-KEM or ML-DSA as deployed.  It only kicks in when the ring degree is astronomically large (hence “galactic”).  ML-KEM fixes the degree at $256$.  Trail of Bits estimates the attack would need more than roughly $2^{1000}$ operations against real parameters.</li>
+  <li>It is a <strong>quantum</strong> algorithm, so it needs a large quantum computer that doesn’t exist yet.  Anthropic reports finding <strong>no</strong> improvement to classical attacks on any mainstream lattice system.</li>
+  <li>The other three papers push in the <em>opposite</em> direction.  They strengthen the theoretical case for lattice cryptography based on <em>unstructured</em> lattices (plain LWE without the module structure).</li>
+</ul>
+
+<p><strong>Why it still matters:</strong></p>
+
+<ul>
+  <li>It is the first concrete evidence that the extra algebraic structure in module lattices can help a quantum attacker.  This is the very worry described above.  “Asymptotic and impractical today” is how many big cryptanalytic breaks start.  Attacks only get better.</li>
+  <li>The expert advice so far is to <strong>keep migrating</strong> to PQC, use <strong>hybrid</strong> schemes, and build <strong>cryptographic agility</strong> (the ability to swap algorithms quickly).  Some groups also recommend combining schemes built on <em>different</em> foundations (for example, lattices plus codes, or lattices plus hashes), so that one mathematical surprise doesn’t break everything.</li>
+  <li>It’s a striking example of AI doing original research in theoretical computer science, with machine-checked proofs that don’t rely on trusting the AI.</li>
+</ul>
+
+<blockquote class="notice--success">
+  <p><strong>Exercise 3 (discuss with a partner)</strong></p>
+
+  <ul>
+    <li>The new algorithm is quasi-polynomial, $2^{O((\log n)^2)}$.  Where does that sit between polynomial ($n^k$) and exponential ($2^n$)?  Why can an algorithm with a “better” growth rate still be useless in practice?  (Think back to Strassen’s algorithm versus the $\Theta(n^3)$ approach.)</li>
+    <li>Why does it matter that the proofs were checked in Lean rather than just written up as a paper?</li>
+    <li>If you were in charge of security for a hospital’s records system, what would you do differently after this week’s news, if anything?</li>
+  </ul>
+</blockquote>
+
+<p>Further reading:</p>
+
+<ul>
+  <li><a href="https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/">Answering your questions about Anthropic’s lattice cryptography results (Trail of Bits)</a>: a clear, practical explainer.</li>
+  <li><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html">The Hacker News coverage</a>: includes reactions from other cryptographers.</li>
+  <li><a href="https://github.com/anthropics/formal-math/tree/main/lattices">The papers and Lean proofs</a></li>
+</ul>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Data Structures Fall 2026 @ Olin College.</div>
+
+      </footer>
+    </div>
+
+    <script src="/assets/js/copyCode.js"></script>
+
+
+  <script src="/assets/js/main.min.js"></script>
+  <script src="https://kit.fontawesome.com/4eee35f757.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
