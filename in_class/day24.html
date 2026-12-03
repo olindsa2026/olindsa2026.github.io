@@ -395,6 +395,10 @@ function HideShowElement(divID) {
 
 <h3 id="what-is-a-lattice-problem">What is a lattice problem?</h3>
 
+<p>Let’s watch a video about some of the basic concepts with lattice problems.</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/QDdOoYdb748?si=34kszUauC4jaQtZP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+
 <p>Here is the core idea behind ML-KEM, a problem called <strong>Learning With Errors</strong> (LWE).  Pick a secret vector $s$.  Publish a bunch of random linear equations in $s$, but add a little bit of random noise to each answer.  Everything is done mod $q$.</p>
 
 <p>Here is a tiny example with $q = 13$ and a secret $s = (s_1, s_2)$.  Each right-hand side is off by at most $1$ (mod $13$).</p>
@@ -410,7 +414,7 @@ function HideShowElement(divID) {
   <p><strong>Exercise 2</strong></p>
 
   <ul>
-    <li>If there were no noise, how would you find $s$?  What would the runtime be for $n$ unknowns?</li>
+    <li>If there were no noise, how would you find $s$?</li>
     <li>Try that approach anyway: treat the first two equations as exact and solve them.  Do you get an $s$ that fits all four equations to within $1$?</li>
   </ul>
 </blockquote>
@@ -465,22 +469,13 @@ function HideShowElement(divID) {
   <li>It’s a striking example of AI doing original research in theoretical computer science, with machine-checked proofs that don’t rely on trusting the AI.</li>
 </ul>
 
-<blockquote class="notice--success">
-  <p><strong>Exercise 3 (discuss with a partner)</strong></p>
-
-  <ul>
-    <li>The new algorithm is quasi-polynomial, $2^{O((\log n)^2)}$.  Where does that sit between polynomial ($n^k$) and exponential ($2^n$)?  Why can an algorithm with a “better” growth rate still be useless in practice?  (Think back to Strassen’s algorithm versus the $\Theta(n^3)$ approach.)</li>
-    <li>Why does it matter that the proofs were checked in Lean rather than just written up as a paper?</li>
-    <li>If you were in charge of security for a hospital’s records system, what would you do differently after this week’s news, if anything?</li>
-  </ul>
-</blockquote>
-
 <p>Further reading:</p>
 
 <ul>
   <li><a href="https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/">Answering your questions about Anthropic’s lattice cryptography results (Trail of Bits)</a>: a clear, practical explainer.</li>
   <li><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html">The Hacker News coverage</a>: includes reactions from other cryptographers.</li>
   <li><a href="https://github.com/anthropics/formal-math/tree/main/lattices">The papers and Lean proofs</a></li>
+  <li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance</a></li>
 </ul>
 
         
